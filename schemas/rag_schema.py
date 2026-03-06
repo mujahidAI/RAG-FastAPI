@@ -19,7 +19,7 @@ class QueryRequest(BaseModel):
     """Request schema for querying the RAG system."""
 
     query: str
-    model: str = "gpt-4o-mini"
+    model: str = "llama-3.3-70b-versatile"
     top_k: int = 5
     max_tokens: int = 500
     temperature: float = 0.7

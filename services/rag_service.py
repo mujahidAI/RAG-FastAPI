@@ -15,8 +15,8 @@ with open(SYSTEM_PROMPT_PATH, "r", encoding="utf-8") as f:
 
 
 class RAGService:
-    def __init__(self):
-        self.embedder = get_embedder()
+    def __init__(self, embedder):
+        self.embedder = embedder
         self.vector_store = PineconeVectorStore(
             index_name=os.getenv("PINECONE_INDEX_NAME"),
             embedding=self.embedder,
@@ -44,7 +44,7 @@ class RAGService:
         sources = list(
             set(
                 [
-                    os.path.basename(doc.metadeta.get("source", "unknown"))
+                    os.path.basename(doc.metadata.get("source", "unknown"))
                     for doc in results
                 ]
             )
@@ -52,7 +52,7 @@ class RAGService:
 
         # call the llm with context injected
         llm = ChatGroq(
-            api_key=os.getenv("GROK_API_KEY"),
+            api_key=os.getenv("GROQ_API_KEY"),
             model=model_name,
             temperature=temperature,
             max_tokens=max_tokens,
