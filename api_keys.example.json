@@ -1,0 +1,10 @@
+{
+  "clients": [
+    {
+      "client_id": "client_001",
+      "client_name": "Example Client",
+      "api_key": "sk-your-api-key-here",
+      "active": true
+    }
+  ]
+}

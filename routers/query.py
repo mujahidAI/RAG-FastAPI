@@ -1,11 +1,11 @@
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from schemas.rag_schema import QueryRequest, QueryResponse
 from services.rag_service import RAGService
-
+from middleware.auth import verify_api_key
 router = APIRouter()
 
 
-@router.post("/query", response_model=QueryResponse)
+@router.post("/query", response_model=QueryResponse,dependencies=[Depends(verify_api_key)])
 async def query(request: QueryRequest, req: Request):
     try:
         rag_service = RAGService(req.app.state.embedder)

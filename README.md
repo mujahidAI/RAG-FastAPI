@@ -25,6 +25,8 @@ RAG/
 │   ├── ingestion_service.py # Document loading, chunking & storage
 │   ├── rag_service.py       # Retrieval & LLM query logic
 │   └── systemprompt.txt     # System prompt template
+├── middleware/
+│   └── auth.py              # API key authentication middleware
 ├── data/                    # Documents to ingest
 ├── .env                     # Environment variables
 └── pyproject.toml           # Dependencies (managed by uv)
@@ -115,3 +117,19 @@ curl -X POST http://127.0.0.1:8001/rag/query \
 | `top_k`       | `5`                       | Number of chunks to retrieve |
 | `max_tokens`  | `500`                     | Max tokens in response       |
 | `temperature` | `0.7`                     | LLM temperature              |
+
+## Authentication
+
+All endpoints are protected with API key authentication.
+
+Include your API key in every request header:
+```
+X-API-Key: your-api-key-here
+```
+
+| Status Code | Meaning |
+|---|---|
+| `401` | Missing or invalid API key |
+| `403` | API key is deactivated |
+
+Client keys are managed in `api_keys.json` during development (see `api_keys.example.json` for structure).
