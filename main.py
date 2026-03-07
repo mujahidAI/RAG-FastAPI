@@ -1,6 +1,8 @@
 from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
-from routers import ingest, query
+
+from routers import ingest, query, usage
 from services.embedder import get_embedder
 
 
@@ -19,6 +21,7 @@ app = FastAPI(
 
 app.include_router(ingest.router, prefix="/rag", tags=["Ingestion"])
 app.include_router(query.router, prefix="/rag", tags=["Query"])
+app.include_router(usage.router)
 
 
 @app.get("/")

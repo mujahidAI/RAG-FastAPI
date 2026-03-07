@@ -4,6 +4,8 @@ import os
 from fastapi import HTTPException, Security, status
 from fastapi.security import APIKeyHeader
 
+from .rate_limiter import rate_limiter
+
 API_KEY_HEADER = APIKeyHeader(name="X-API-Key", auto_error=False)
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -37,6 +39,10 @@ def verify_api_key(api_key: str = Security(API_KEY_HEADER)) -> dict:
                     status_code=status.HTTP_403_FORBIDDEN,
                     detail="API key has been deactivated. Contact support.",
                 )
+            rate_limiter.check_and_increment(
+                client_id=client["client_id"],
+                daily_limit=client["daily_limit"],
+            )
             return client  # returns client info — available in your route if needed
 
     raise HTTPException(
