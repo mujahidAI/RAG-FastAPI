@@ -57,10 +57,10 @@ PINECONE_INDEX_NAME=your-index-name
 ### 3. Run the server
 
 ```bash
-uv run uvicorn main:app --host 127.0.0.1 --port 8001
+uv run uvicorn main:app --host 127.0.0.1 --port 8000
 ```
 
-The API will be available at `http://127.0.0.1:8001`.
+The API will be available at `http://127.0.0.1:8000`.
 
 ## API Endpoints
 
@@ -75,7 +75,7 @@ The API will be available at `http://127.0.0.1:8001`.
 ### Ingest Documents
 
 ```bash
-curl -X POST http://127.0.0.1:8001/rag/ingest \
+curl -X POST http://127.0.0.1:8000/rag/ingest \
   -H "Content-Type: application/json" \
   -d '{"docs_folder": "data"}'
 ```
@@ -94,7 +94,7 @@ Supported file types: `.pdf`, `.docx`, `.txt`
 ### Query Documents
 
 ```bash
-curl -X POST http://127.0.0.1:8001/rag/query \
+curl -X POST http://127.0.0.1:8000/rag/query \
   -H "Content-Type: application/json" \
   -d '{"query": "What is this document about?"}'
 ```

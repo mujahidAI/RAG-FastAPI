@@ -1,0 +1,11 @@
+services:
+  rag-api:
+    build: .
+    container_name: rag-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data    # mounts your local data folder into the container
+    restart: unless-stopped
