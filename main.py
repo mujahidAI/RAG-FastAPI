@@ -1,8 +1,3 @@
-import os
-from dotenv import load_dotenv
-
-load_dotenv()
-print("GROQ KEY:", os.getenv("GROQ_API_KEY"))
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from routers import ingest, query
